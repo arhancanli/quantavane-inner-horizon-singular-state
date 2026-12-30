@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\half}{\tfrac12}
+\newcommand{\ka}{\kappa}\newcommand{\La}{\Lambda}\newcommand{\om}{\omega}
+\newcommand{\cM}{\mathcal M}\newcommand{\cF}{\mathcal F}\newcommand{\cQ}{\mathcal Q}\newcommand{\cG}{\mathcal G}\newcommand{\cV}{\mathcal V}\newcommand{\cR}{\mathcal R}
+\newcommand{\sU}{\mathsf U}\newcommand{\sC}{\mathsf C}
+\newcommand{\dd}{\partial}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\re}{Re}\DeclareMathOperator{\im}{Im}\DeclareMathOperator{\arsinh}{arsinh}
+\emergencystretch=2.5em\linespread{0.98}
+\title{\vspace{-14mm}The state of a massive scalar field is singular\\ at the inner horizon of every subextremal\\ Reissner--Nordstr\"om--de Sitter black hole,\\ also where the mean energy flux vanishes}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider a free scalar field of mass $m>0$ on a charged black hole with cosmological constant $\La>0$ (subextremal Reissner--Nordstr\"om--de Sitter). In every state that is Hadamard up to the inner horizon $V=0$ the mean energy flux (minimal stress tensor) behaves there like $C/V^2$, and $C$ does not depend on the state. We prove for every such hole and every $m>0$: the two-point function of every Hadamard state has no limit at pairs of points of one sphere of the inner horizon, for all but finitely many angles between them. So the state has no Hadamard extension across the inner horizon, also if $C=0$. Hollands, Wald and Zahn announced a statement of this kind, and Ju\'arez-Aubry conjectured it for generic Cauchy horizons; Klein and Zahn found numerically, for one value of $\La$, that correlations of the flux do not vanish where $C$ does. We also prove that $C=0$ occurs: for $m^2$ in an interval around $\frac23\La$ and every small $\La M^2$ there is such a charge. The tool is an identity for the coefficient $n_l(\om)$ of each mode in terms of the monodromy of the radial equation. For $m^2=0$ and $\frac23\La$ it reads $n_l=\tau_l[(A_l+B_l)\coth(\pi\om/\ka_c)-\coth(\pi\om/\ka_-)]$ with scattering coefficients $\tau_l,A_l,B_l$. The result extends to space-times that settle down to such a hole. For $\La=0$ we only show that the mode coefficients do not vanish identically. Rotating holes are not treated, and we do not say what replaces the inner horizon.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question}
+Inside a charged black hole there is a second horizon. Beyond it the past does not determine the future. Hollands, Wald and Zahn \cite{HWZ} studied a free quantum field on a Reissner--Nordstr\"om--de Sitter (RNdS) hole. Let $V<0$ be the affine coordinate that vanishes on the inner horizon. In every state that is regular initially (Hadamard) the mean energy flux behaves like
+\begin{equation}\label{intro}
+\langle T_{VV}\rangle\ \sim\ \frac C{V^2}\qquad(V\to0^-),\qquad C=\frac K{\ka_-^2},
+\end{equation}
+where $\ka_-$ is the surface gravity of the inner horizon and $K$ is a number that depends on the hole and on the mass of the field, but not on the state \cite{HWZ,HK}. Here $T$ is the minimal stress tensor, $T_{VV}=(\dd_V\Phi)^2$; for a coupling $\xi\ne0$ to the curvature the improved tensor has a further term of the same order \cite[Section~10]{QCH}. If $K=0$, we say that the mean flux vanishes. This means $V^2\langle T_{VV}\rangle\to0$; a weaker divergence is not excluded. If $K\ne0$, no such state can be regular across the inner horizon. For most holes $K\ne0$ \cite{HKZ,QCH}. But computations show both signs of $K$ \cite{ZLO,HKZ,KZ,CPT}, so there should be holes with $K=0$. Is the state regular there?
+
+\subsection{Results}
+Units are $G=c=\hbar=1$. The field satisfies $(\Box-m^2)\Phi=0$; a coupling $\xi$ to the curvature is contained in $m^2=\mu^2+4\xi\La$. $\cM$ is the union of the exterior, the interior between inner and event horizon, the region beyond the cosmological horizon, and the future event horizon and the future cosmological horizon that separate them. So a Hadamard state on $\cM$ is regular across these two horizons. $V=-e^{-\ka_-v}$ and $U=-e^{\ka_-u}$ are regular coordinates near the inner horizon $\{V=0,\ U<0\}$. For $U<0$ and a point $\theta$ of the unit sphere let $p(U,\theta)$ be the point $V=0$ of the inner horizon.
+
+\begin{theorem}[the state is singular for every hole]\label{T1}
+Let $m>0$ and let $w$ be the two-point function of a Hadamard state on $\cM$, for a subextremal RNdS hole with charge $Q\ne0$. Let $x=(U,V,\theta)$, $x'=(U,V',\theta')$ be interior points with the same $U$ and with the angle $\gamma\in(0,\pi]$ between $\theta$ and $\theta'$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[\textup{(a)}] If $V,V'\to0$ with a fixed ratio $V'/V=e^{\ka_-T}$, then
+\begin{equation}\label{lim}
+\ka_-^2\,VV'\,\dd_V\dd_{V'}w(x,x')\ \longrightarrow\ \cF(T,\gamma)=\frac1{16\pi^2r_-^2}\sum_{l\ge0}(2l+1)P_l(\cos\gamma)\int_0^\infty\om\,n_l(\om)\cos(\om T)\,d\om .
+\end{equation}
+The function $\cF$ is the same for all these states; $n_l$ is given by \eqref{n} and $K=\cF(0,0)$.
+\item[\textup{(b)}] There is a finite set $E\subset(0,\pi]$, which depends on the hole and on $m$, such that for $\gamma\notin E$ the function $\cF(\cdot,\gamma)$ is not identically zero.
+\item[\textup{(c)}] For $\gamma\notin E$ the numbers $w(x,x')$ have no limit when $x\to p(U,\theta)$ and $x'\to p(U,\theta')$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[no extension]\label{C1}
+Under the assumptions of Theorem~\ref{T1} let the black hole interior be embedded isometrically into a space-time $\cM'$ with smooth metric, such that for some $U,\theta$ the line $V\uparrow0$ converges to a point $p$ of $\cM'$. Then no state on a neighbourhood of $p$ that agrees with the given state in the interior has a two-point function that is continuous at pairs of spacelike separated points near $p$. In particular none is Hadamard.
+\end{corollary}
+Apart from smoothness nothing is assumed about the metric behind the horizon. The states need not be stationary, symmetric or Gaussian, since only the two-point function is used.
+
+\begin{theorem}[the mean flux does vanish for some holes]\label{T2}
+\textup{(a)} If $m^2=\frac23\La$ and $\ka_-\le\ka_c$, then $K>0$. \textup{(b)} There is $\lambda_0>0$ with the following property. For $M>0$ and $0<\La M^2<\lambda_0$ there is an open interval of values $m^2$ that contains $\frac23\La$, such that for each of them there is a charge $Q\neq0$ of a subextremal hole with $K=0$. \textup{(c)} For $m^2=\frac23\La$ and $\La M^2\to0$ the zeros with $\ka_-\le2\ka_c$ satisfy $\ka_-/\ka_c\to1$.
+\end{theorem}
+Here $\ka_c$ belongs to the cosmological horizon and $\ka_+$ to the event horizon. So ``$K\ne0$'' cannot be proved for all holes, while Theorem~\ref{T1} has no exception.
+
+Both theorems rest on the following identity. In the exterior and in the interior the radial equation is a scattering problem. Let $\tau_l$ be the transmission probability of the exterior, $A_l=1+B_l$ and $B_l$ the squared transmission and reflection coefficients of the interior, $x_i=\pi\om/\ka_i$, and let $M_-$, $M_+$, $N$ be the monodromy matrices of the radial equation around $r_-$, around $r_+$, and around $r_-,r_+,r_c$ together (Section~\ref{sec:mono}).
+
+\begin{theorem}[exact formula]\label{T3}
+For every subextremal RNdS hole with $Q\ne0$, every real $m^2$, $l\ge0$ and $\om>0$
+\begin{equation}\label{long}
+n_l(\om)=\frac{\tau_l(\om)}{2\sinh x_-\sinh x_+\sinh x_c}\Bigl[\cosh(x_-+x_+-x_c)-\cosh(x_c)\tr(M_-M_+)+\half\tr N\Bigr].
+\end{equation}
+For $m^2=0$ and for $m^2=\frac23\La$ \textup(massless and conformally coupled field\textup)
+\begin{equation}\label{short}
+n_l(\om)=\tau_l\Bigl[(A_l+B_l)\coth\frac{\pi\om}{\ka_c}-\coth\frac{\pi\om}{\ka_-}\Bigr].
+\end{equation}
+\end{theorem}
+
+Another exact form of $n_l$, with fluxes of solutions continued to $r<r_-$ in place of the traces, is \cite[Theorem~1]{QCH}.
+
+\begin{theorem}[mode coefficients]\label{T4}
+For every subextremal RNdS hole with $Q\ne0$ and every real $m^2$ there is $l_1$ such that for no $l\ge l_1$ the function $n_l$ vanishes identically on $(0,\infty)$.
+\end{theorem}
+Theorem~\ref{T5} in Section~\ref{sec:settle} extends Theorem~\ref{T1} to holes that only settle down to an RNdS hole. Theorem~\ref{T6} in Section~\ref{sec:flat} contains the analogue of Theorem~\ref{T4} for $\La=0$.
+
+\subsection{Why it is true}
+Near the inner horizon the field consists of waves $e^{-i\om v}$. In a regular state they must look exactly thermal, with the temperature $\ka_-/2\pi$, in every angular momentum $l$ and at every frequency $\om$. What arrives is the heat of the event horizon and of the cosmological horizon, filtered by two scattering processes. The number $n_l(\om)$ measures the difference. $K$ is one average over all $l$ and $\om$, and an average can vanish by accident. A regular state would need $n_l(\om)=0$ for all $l$ and all $\om$ at once.
+
+This is not excluded by general reasons. For the rotating hole in three dimensions (BTZ) all these numbers vanish \cite[Section~6]{HWZ}, \cite{PRS}, and in two dimensions they vanish if $\ka_c=\ka_-$ \cite[Section~3]{HWZ}. In four dimensions the scattering in the interior prevents it: for $\ka_c=\ka_-$ formula \eqref{short} gives $n_l=2\tau_lB_l\coth x_c\ge0$. For general masses we let $l\to\infty$ at fixed $\om$. Then the traces in \eqref{long} become elementary, and if $n_l$ vanished for infinitely many $l$, a sum of hyperbolic cosines, with frequencies made of the numbers $1/\ka_i$ of the four horizons (one of them at $r<0$), would be constant. That forces $\ka_+=\ka_-$, but always $\ka_->\ka_+$. This inequality does the work.
+
+Theorem~\ref{T2} is a balance of heat. For a nearly extremal hole that is small compared with the cosmological horizon only $l=0$ matters, and \eqref{short} gives $K\approx(\ka_c^4-\ka_-^4)/480\pi^2$: the absorbed radiation of the cosmological horizon minus what a regular state would need. The sign changes near $\ka_-=\ka_c$.
+
+\subsection{Earlier work}\label{sec:earlier}
+\emph{The announcement.} In the conclusions of \cite[Section~7, p.~45]{HWZ} Hollands, Wald and Zahn write that even for space-times in which the quantum stress tensor is not, or not badly, singular at the Cauchy horizon ``a Hadamard state can not be extended beyond the Cauchy horizon, which typically manifests itself in the divergence of some local Wick power at the horizon'', and that they ``shall argue elsewhere'' for this. Corollary~\ref{C1} and Proposition~\ref{wick} prove this for massive fields on RNdS holes. Their statement is wider: it includes the two examples above, in which all $n_l$ vanish and about which our method says nothing. We looked for the announced argument in the later papers of the three authors and in papers that cite \cite{HWZ}, and did not find it; the search is described in Section~\ref{sec:search}. Ju\'arez-Aubry \cite[Conjecture~3]{JA}, \cite[Section~4]{JA2} conjectures that it is generically impossible to extend a Hadamard state beyond a Cauchy horizon as a Hadamard state. Corollary~\ref{C1} confirms this for RNdS holes and massive fields, for every Hadamard state. In the collection Physics Commons the conjecture is problem PC-5841; the entries \cite{PC} on it treat specially constructed space-times, not black holes. The paper \cite{HWZ} also contains the criterion that we use: the Unruh state cannot be Hadamard across the inner horizon unless $\int_0^\infty\om^{2k-1}n_l\,d\om=0$ for all $l\ge0$, $k\ge1$ \cite[Conclusion~1]{HWZ}; they call this ``quite improbable'' and checked numerically that it fails for some holes. A necessary condition of this kind for each single mode, local at the horizon, is due to Papadodimas, Raju and Shrivastava \cite{PRS}, who tested it numerically for charged holes in anti-de Sitter space. Together with \cite[Conclusion~1]{HWZ}, Theorem~\ref{T4} already gives the statement for the Unruh state. Theorem~\ref{T1} adds all other Hadamard states, a statement on the two-point function itself, and independence of the metric behind the horizon.
+
+\emph{The numerical observation.} Klein and Zahn \cite{KZ} computed the correlations $\langle T_{VV}(x)T_{VV}(x')\rangle-\langle T_{VV}(x)\rangle\langle T_{VV}(x')\rangle$ for equal $V$ and different angles. They diverge like $V^{-4}$ with a coefficient that does not depend on the state. For $\La M^2=0.02$ and a minimally coupled field with $m^2=\frac23\La$ they found a charge at which the mean flux vanishes and the correlations at non-zero angles do not, and they conclude that one would expect a quadratic divergence of the flux in a typical realization also there. The observation is already in Klein's dissertation \cite[Section~3.4]{Kle}. What we add is a proof that the state is singular, for all subextremal charges $Q\ne0$, all $\La>0$ and all $m>0$. For the correlations at equal $V$ themselves we have no such proof, see Remark~\ref{corr}.
+
+\emph{Zeros of the mean flux}, or changes of its sign, were seen numerically in \cite{ZLO,HKZ,KZ,CPT}. The zeros of Theorem~\ref{T2} are not those of \cite{ZLO}, where $\La=0$, or of \cite{KZ}. The zero in \cite{KZ} lies below $|Q|=M$; the flux passes there from positive to negative values when $|Q|$ grows, and the terms with $l=0$ and $l=1$ cancel each other \cite[figs.~3.2, 3.3]{Kle}. At ours the flux passes back to positive values, and the terms with $l\ge1$ are negligible. Numerically our zeros lie slightly above $|Q|=M$ \cite[Section~11]{QCH}. The law $-\ka_-^4/480\pi^2$ for nearly extremal holes with $\La=0$ is due to Zilberman and Ori \cite[eq.~(III.6)]{ZO}; Proposition~\ref{double} leads to the same expression when $\ka_-/\ka_c$ is large. $K\neq0$ for almost all parameters was shown in our paper \cite{QCH}. For $\La=0$ and massive fields Casals, Pisani and Taylor \cite{CPT} found numerically that also $\langle\Phi^2\rangle$ and the angular components of the stress tensor diverge at the inner horizon for generic parameters. This is another sign that a vanishing flux does not make the state regular.
+
+\emph{General arguments.} Chen \cite{HZC} argues with the quantum null energy condition and quantum focusing that missing entanglement across a Cauchy horizon forces a strong singularity, for asymptotically flat and de Sitter holes in general. This is a physical argument for the same picture, with other assumptions; it is not a proof for a given field. For compactly generated Cauchy horizons, which are of a different kind, Kay, Radzikowski and Wald \cite{KRW} proved that the two-point function of every Hadamard state becomes singular at certain points of the horizon. On the two-dimensional Misner space there are Hadamard states whose mean stress tensor is zero before such a horizon while a derivative of the two-point function is singular at it (Cramer and Kay \cite{CK}). Ju\'arez-Aubry and Louko \cite{JAL} studied detectors at a two-dimensional inner horizon, where for equal surface gravities the divergences disappear, and conjectured logarithmic divergences in four dimensions. Taylor \cite{Tay} constructed a state that is regular on the inner horizon of an RN hole. It is thermal with the temperature of the inner horizon, which differs from that of the event horizon, so it is not a Hadamard state in our sense. The possible singularities at Cauchy horizons in general quantum field theories are discussed in \cite{SM}.
+
+\emph{Holes that settle down.} The companion paper \cite{BR} shows that \eqref{intro} survives, with the same $K$, if the metric only approaches a static hole. Its consequences for back-reaction need $K\ne0$. Theorem~\ref{T5} uses its estimates and needs no such condition.
+
+\subsection{What is not shown}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Rotating holes are not treated. The algebra of Section~\ref{sec:exact} applies to the modes of azimuthal number zero on Kerr and Kerr--de Sitter holes, but this would be a statement on mode functions, not on a state, and we do not state it as a theorem.
+\item For $\La=0$ Theorem~\ref{T6} is a statement on mode coefficients. We do not prove a statement on a state.
+\item Charged fields, spinors, photons and gravitons are not treated, and there is no interaction.
+\item We do not show that the correlations of the flux at \emph{equal} $V$ are different from zero for every hole, see Remark~\ref{corr}. We do not determine the set $E$. In Proposition~\ref{wick} we do not know which observable diverges.
+\item At the zeros of Theorem~\ref{T2} the singularity is weak: there $\ka_-/\ka_c\to1$ and all of $\cF$ is small compared with $\ka_-^4$ as $\La M^2\to0$. ``Singular'' does not mean ``as singular as elsewhere''.
+\item The background is given. We do not say what replaces the inner horizon, and nothing follows for the full strong cosmic censorship conjecture. The subtracted two-point function may still be locally integrable; this question of Ju\'arez-Aubry \cite[Conjecture~9]{JA} is discussed in \cite{Chen}.
+\end{itemize}
+
+\section{Setting}\label{sec:setting}
+\subsection{Hole and modes}
+Let $f=1-2M/r+Q^2/r^2-\La r^2/3$, $H^2=\La/3$ and
+\[F=r^2f=-H^2(r-r_o)(r-r_-)(r-r_+)(r-r_c),\qquad r_o=-(r_-+r_++r_c)<0<r_-<r_+<r_c .\]
+$\ka_i=\half|f'(r_i)|=|F'(r_i)|/2r_i^2$ for $i\in\{o,-,+,c\}$, and we write $\ka=\ka_-$. The metric is $-f\,dt^2+dr^2/f+r^2d\sigma^2$. Let $ds=dr/f$, with $s=\sum_i\epsilon_i\ln|r-r_i|/2\ka_i$, $\epsilon_+=\epsilon_o=1$, $\epsilon_-=\epsilon_c=-1$, in every region. In the interior $s\to-\infty$ at $r_+$ and $s\to+\infty$ at $r_-$; $u=t-s$, $v=t+s$, $U=-e^{\ka u}$, $V=-e^{-\ka v}$. There $v$ increases towards the future and $u$ decreases, so $U$ and $V$ increase. The inner horizon that we study is reached for $v\to\infty$ at finite $u$.
+
+A mode $Y_{lk}\,e^{-i\om t}\chi(r)$ solves the field equation if, with $'=d/dr$,
+\begin{equation}\label{rad}
+(F\chi')'+\Bigl(\frac{\om^2r^4}F-l(l+1)-m^2r^2\Bigr)\chi=0 .
+\end{equation}
+Equivalently $p=r\chi$ satisfies $p_{ss}+(\om^2-\cV)p=0$ with
+\begin{equation}\label{V}
+\cV=f\,W,\qquad W=\frac{l(l+1)}{r^2}+\frac{f'}r+m^2 .
+\end{equation}
+In the finite plane \eqref{rad} is singular only at the four roots of $F$. The point $r=0$ is regular, because $F(0)=Q^2\ne0$. Let $p_i^\pm$ be the solution with $p_i^\pm=e^{\pm i\om s}$ at the horizon $r_i$. In the exterior $(r_+,r_c)$ and in the interior $(r_-,r_+)$
+\begin{equation}\label{scat}
+p_+^++R\,p_+^-=T\,p_c^+,\qquad p_+^-=T_2\,p_-^-+R_2\,p_-^+ .
+\end{equation}
+$\tau=|T|^2=1-|R|^2$, $A=|T_2|^2=1+B$, $B=|R_2|^2$. With $x_i=\pi\om/\ka_i$, $c_i=\coth x_i$, $s_i=\sinh x_i$, $h_i=\cosh x_i$ the coefficient in \eqref{lim} is, by \cite[eq.~(123)]{HWZ} and \cite[eq.~(14b)]{HKZ},
+\begin{equation}\label{n}
+n_l(\om)=\tau A\,c_c+\bigl(|R|^2A+B\bigr)c_++\frac2{s_+}\re(RT_2R_2)-c_- .
+\end{equation}
+Two facts are used all the time:
+\begin{align}
+&\frac1{\ka_+}+\frac1{\ka_o}=\frac1{\ka_-}+\frac1{\ka_c},\qquad\text{so}\quad x_++x_o=x_-+x_c,\label{sum}\\
+&\ka_->\ka_+ .\label{ineq}
+\end{align}
+\eqref{sum}: the residues of $r^2/F=O(r^{-2})$ at the four roots add up to zero, and they are $\epsilon_i/2\ka_i$. \eqref{ineq}: $r_-^2\ka_--r_+^2\ka_+=\half H^2(r_+-r_-)\cdot2(r_+^2-r_-^2)>0$ and $r_-<r_+$.
+
+\subsection{States and what is quoted}\label{sec:quoted}
+A Hadamard state on $\cM$ is a state of the free field on $\cM$ whose two-point function $w(x,x')$ has Hadamard form. If $x,x'$ are not joined by a causal curve, $w$ is smooth near $(x,x')$. We use the following results.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(Q1)] \cite[Theorem~4.6]{HWZ}: for $m>0$ the Unruh state $\sU$ is Hadamard on $\cM$. There is a comparison state $\sC$, which is Hadamard on the union of the interior and a two-sided neighbourhood of the inner horizon $\{V=0,\ U<0\}$ in a space-time that agrees with the hole for $r>r_--\delta_0$ and has a regular centre $r=0$ instead of the singularity.
+\item[(Q2)] \cite[Theorem~3 and Section~6]{QCH}: there are $c>0$, $l_0$ with $|\om n_l(\om)|\le Ce^{-c(l+\om)}$ for $l\ge l_0$, and $|\om n_l(\om)|\le C_le^{-c\om}$ for every $l$.
+\item[(Q3)] \cite[Section~8]{QCH}: let $D=w_\sU-w_\sC$ in the interior. Its $l$-th partial wave, differentiated with $\dd_v\dd_{v'}$, is an integral over $\om$ of products $\frac1\om\,\mathcal Dp_j(s)\,\overline{\mathcal Dp_k(s')}\,e^{-i\om(t-t')}$ of modes, where $\mathcal D$ is the $v$-derivative at fixed $u$. The integrand has a majorant that does not depend on $s,s'\ge s_3$ and $t-t'$. For $l\ge l_0$ it is at most $Ce^{-c(l+\om)}$, and for every $l$ it is at most $C_le^{-c\om}$.
+\item[(Q4)] \cite[Theorem~4.4]{HWZ}, \cite{HV}: solutions of the wave equation with smooth data decay exponentially for $m>0$ on $\{r_\#\le r\le r_c+\eps_1\}$, $r_\#\in(r_-,r_+)$. We only use that they tend to zero, which is also proved in \cite[Lemma~3.3]{BR}.
+\end{itemize}
+The factor in \eqref{lim} is that of \cite[eq.~(14a) and footnote~1]{HKZ}. In \cite{QCH} the letter $m$ stands for our $m^2$.
+
+\section{The exact formula}\label{sec:exact}
+\subsection{Monodromy}\label{sec:mono}
+Fix a base point in $(r_-,r_+)$ and let $S$ be the two-dimensional space of solutions of \eqref{rad} near it. For a loop $\alpha$ let $M_\alpha:S\to S$ be the analytic continuation along $\alpha$. So $M_\beta M_\alpha$ belongs to the path $\alpha$ followed by $\beta$. $M_-$ and $M_+$ belong to simple counterclockwise loops around $r_-$ and $r_+$. $M_c^{\mathsf U}$ and $M_c^{\mathsf D}$ belong to counterclockwise loops around $r_c$ that pass $r_+$ through the upper or the lower half plane on both ways. All determinants are $1$, because the Wronskian of \eqref{rad} is a constant divided by $F$. By inspection of the paths
+\begin{equation}\label{paths}
+M_c^{\mathsf D}=M_+^{-1}M_c^{\mathsf U}M_+,\qquad N:=M_-M_c^{\mathsf U}M_+\ \text{ belongs to a simple loop around }r_-,r_+,r_c .
+\end{equation}
+Since $p_i^\pm=|r-r_i|^{\pm i\epsilon_i\om/2\ka_i}\cdot(\text{analytic})$, the eigenvalues are
+\begin{equation}\label{eig}
+M_+p_+^\pm=e^{\mp x_+}p_+^\pm,\qquad M_-p_-^\pm=e^{\pm x_-}p_-^\pm,\qquad M_c\,p_c^\pm=e^{\pm x_c}p_c^\pm ,
+\end{equation}
+where in the last case $p_c^\pm$ is continued along the first part of the path.
+
+\subsection{Proof of \eqref{long}}
+\emph{Step 1: traces of products.} Let $P(a|b)$ be the projection to $a$ along $b$, and $[a,b]$ the Wronskian. Then $\tr P(a|b)P(c|d)=[c,b][a,d]/([a,b][c,d])$. With \eqref{scat} and complex conjugation this is $\tr P(p_+^+|p_+^-)P(p_-^+|p_-^-)=A$ and $\tr P(p_+^+|p_+^-)P(p_c^+|p_c^-)=1/\tau$. Hence
+\begin{equation}\label{tr2}
+\tr M_-M_+=2\cosh(x_-+x_+)-4A\,s_-s_+,\qquad\tr M_+M_c^{\mathsf U}=2\cosh(x_++x_c)-\frac4\tau\,s_+s_c .
+\end{equation}
+If $p_+^\pm$ is continued from the exterior to the interior through the upper half plane, it is multiplied by $e^{\mp x_+/2}$. So $p_c^+=T^{-1}(p_+^++Rp_+^-)$ becomes $T^{-1}(e^{-x_+/2}p_+^++Re^{x_+/2}p_+^-)$, and
+\[\tr M_-M_c^{\mathsf U}=2\cosh(x_c-x_-)+4\sigma\,s_cs_-,\quad\sigma=\tfrac1\tau\bigl(e^{-x_+/2}\overline{T_2}+e^{x_+/2}RR_2\bigr)\bigl(e^{x_+/2}T_2+e^{-x_+/2}\overline{RR_2}\bigr).\]
+For the lower half plane $\sigma$ is replaced by $\bar\sigma$. With $Z=\re(RT_2R_2)$
+\begin{equation}\label{sig}
+\re\sigma=\tfrac1\tau\bigl(A+|R|^2B+2h_+Z\bigr).
+\end{equation}
+
+\emph{Step 2.} For $X,Y,Z'\in SL(2)$, from $X^{-1}=\tr X-X$,
+\[\tr(XZ')+\tr(XY^{-1}Z'Y)=\tr X\,\tr Z'+\tr Y\,\tr(XZ'Y)-\tr(XY)\tr(YZ').\]
+Take $X=M_-$, $Y=M_+$, $Z'=M_c^{\mathsf U}$ and put $d=\tr N$. By \eqref{paths} and Step 1
+\begin{equation}\label{step2}
+8\re(\sigma)\,s_cs_-=4s_-s_c+2h_+d-\tr(M_-M_+)\,\tr(M_+M_c^{\mathsf U}).
+\end{equation}
+
+\emph{Step 3.} Let $a=A+B=2A-1$ and $b=2/\tau-1$. Then $\half\tr M_-M_+=h_+h_--a\,s_+s_-$, $\half\tr M_+M_c^{\mathsf U}=h_+h_c-b\,s_+s_c$, and by \eqref{sig} $2\re\sigma=ab+1+4h_+Z/\tau$. Since $(|R|^2A+B)/\tau=\half(ab-1)$, \eqref{n} gives
+\[\frac{n_l}\tau=\frac Y{2s_+}+Ac_c-\frac{c_-}\tau,\qquad Y=h_+(ab-1)+\frac{4Z}\tau=h_+(ab-1)+\frac{2\re\sigma-ab-1}{h_+} .\]
+Insert \eqref{step2}. The terms with $ab$ cancel, and
+\[\frac Y{2s_+}=\frac{a\,c_c+b\,c_-}2+\frac{\half d-h_+\cosh(x_-+x_c)}{2s_+s_-s_c} .\]
+As $A=\half(a+1)$ and $1/\tau=\half(b+1)$, $b$ drops out:
+\[\frac{n_l}\tau=a\,c_c+\frac{c_c-c_-}2+\frac{\half d-h_+\cosh(x_-+x_c)}{2s_+s_-s_c} .\]
+By \eqref{sum} $\cosh x_o=h_+\cosh(x_-+x_c)-s_+\sinh(x_-+x_c)$, and $\sinh(x_-+x_c)=s_-s_c(c_-+c_c)$. Hence
+\begin{equation}\label{eight}
+\frac{n_l}\tau=(A+B)\,c_c-c_-+\frac{\half d-\cosh x_o}{2s_+s_-s_c} .
+\end{equation}
+With $a\,s_+s_-=h_+h_--\half\tr M_-M_+$ and $2h_-\cosh(x_+-x_c)=\cosh(x_-+x_+-x_c)+\cosh x_o$ this is \eqref{long}.
+
+\subsection{Proof of \eqref{short}}
+Let $z=1/r$ and $P(z)=z^4F(1/z)=-H^2+z^2-2Mz^3+Q^2z^4$. Then \eqref{rad} is
+\begin{equation}\label{inf}
+P\chi_{zz}+\Bigl(\frac{2H^2}z-2Mz^2+2Q^2z^3\Bigr)\chi_z+\Bigl(\frac{\om^2}P-l(l+1)-\frac{m^2}{z^2}\Bigr)\chi=0 .
+\end{equation}
+The exponents at $z=0$ are $\frac32\pm\rho$ with $\rho^2=\frac94-m^2/H^2$. On $z^k$ the operator in \eqref{inf} gives $-(H^2k(k-3)+m^2)z^{k-2}$ and terms of order $z^k$ and higher.
+
+For $m^2=0$ the exponents are $0$ and $3$. Start with $\chi=1$. The terms of order $z^k$, $k=0$, determine the coefficient of $z^2$. At the order $z^1$, where the coefficient of $z^3$ drops out, nothing else appears: the terms with $M$ vanish on constants, and $\om^2/P=-\om^2/H^2+O(z^2)$. For $m^2=2H^2=\frac23\La$ the exponents are $1$ and $2$. Start with $\chi=z$. At the order $z^0$, where the coefficient of $z^2$ drops out, nothing else appears. So in both cases there is no logarithm, and the exponents are integers. The monodromy around $r=\infty$ is trivial, and $N^{-1}$ belongs to a loop around $r_o$. So $d=2\cosh x_o$, and \eqref{eight} becomes \eqref{short}. This proves Theorem~\ref{T3}.\hfill$\qed$
+
+\begin{remark}\label{Bl}
+By the definition of $a$ in Step 3
+\begin{equation}\label{BD}
+2B_l\,s_+s_-=D_l(\om):=\cosh(x_+-x_-)-\half\tr M_-M_+ .
+\end{equation}
+$\tr M_-M_+$ is an entire function of $\om^2$, because it can be computed on a fixed circle around $r_-$ and $r_+$, where the coefficients of \eqref{rad} are polynomials in $\om^2$.
+\end{remark}
+
+\begin{proposition}\label{sign}
+Let $m^2=0$ or $m^2=\frac23\La$ and $\ka_-\le\ka_c$. Then $n_l\ge0$ for all $l$ and $\om$, and $K>0$.
+\end{proposition}
+\begin{proof}
+$A_l+B_l\ge1$ and $c_c\ge c_-$, so $n_l\ge\tau_l(c_c-c_-)\ge0$, with $>0$ if $\ka_-<\ka_c$. If $\ka_-=\ka_c$, then $n_l=2\tau_lB_lc_c\ge0$, and this is not identically zero for large $l$ by Theorem~\ref{T4}.
+\end{proof}
+This contains Theorem~\ref{T2}(a).
+
+\section{Large angular momentum: proof of Theorem \ref{T4}}\label{sec:large}
+Let $L=l+\half$, $\rho=(\frac94-m^2/H^2)^{1/2}$ (real or imaginary), and
+\[\Theta=\int_{r_-}^{r_+}\frac{dr}{\sqrt{-F}},\qquad\Theta'=\int_{-\infty}^{r_o}\frac{dr}{\sqrt{-F}} .\]
+Both integrals converge.
+
+\begin{lemma}\label{Ll}
+Let $\om>0$ be fixed. For $l\to\infty$
+\begin{equation}\label{asy}
+\tr M_-M_+=-2\cos(2L\Theta)+O(1/L),\qquad\half\tr N=\cosh x_o+2\cos(\pi\rho)\cos(2L\Theta')+O(1/L).
+\end{equation}
+\end{lemma}
+\begin{proof}
+(a) \emph{Normal form.} On an interval where $G=-F>0$ let $dy=dr/\sqrt G$ and $\chi=G^{-1/4}g$. Then \eqref{rad} becomes
+\begin{equation}\label{normal}
+g_{yy}+(L^2+q)g=0,\qquad q=\frac{\om^2r^4}G+m^2r^2-\frac14-G^{-1/4}(G^{1/4})_{yy} .
+\end{equation}
+At a horizon $r_i$ let $y=0$. Since $r_{yy}=\half G'(r)$ and $r_y=0$ there, $r$ is an even analytic function of $y$, and $G=\frac14F'(r_i)^2y^2(1+O(y^2))$. So $q$ is even, and $q=-(\rho_i^2-\frac14)y^{-2}+O(1)$ with $\rho_i=i\om/\ka_i$. At $r=-\infty$ let $y=0$. There $z=1/r$ is an analytic function of $y$ with $z=-Hy+O(y^3)$, and $G^{1/4}=\mathrm{const}\cdot y^{-1}(1+O(y^2))$. So $q=-(\rho^2-\frac14)y^{-2}+O(1)$. In all cases $q$ is analytic for small $y\ne0$ and real for real $y$.
+
+(b) \emph{Half a turn.} Let $q$ be as in (a) with $\rho_i$ or $\rho$, called $\rho$ here, $\re\rho\ge0$. Near $y=\delta$ and near $y=-\delta$, $\delta>0$ small and fixed, let $E_\pm$ be solutions of the form $e^{\pm iLy}(1+O(1/L))$. Let $J$ be the continuation from $\delta$ to $-\delta$ through the upper half plane. We claim
+\begin{equation}\label{half}
+J=\begin{pmatrix}1&k\\0&1\end{pmatrix}+O(1/L),\qquad k=2i\cos\pi\rho,
+\end{equation}
+in the bases $(E_+,E_-)$; the columns are the images. \emph{First column:} solve from the point $i\delta$ with $g=e^{iLy}h$,
+\[h(y)=1-\int_{i\delta}^y\frac{1-e^{-2iL(y-y')}}{2iL}\,q\,h\,dy' .\]
+Along the half circle $|y|=\delta$, from $i\delta$ to both sides, $\im y$ decreases, so $|e^{-2iL(y-y')}|\le1$ and $h=1+O(1/L)$ at $\pm\delta$. \emph{Second column:} let $g^+=y^{1/2+\rho}(1+\dots)$ be the Frobenius solution. On $(0,\delta]$ it solves a Volterra equation whose free part is a multiple of $\sqrt y\,J_\rho(Ly)$ and whose kernel is $\frac\pi2\sqrt{yy'}\,[J_\rho(Ly)Y_\rho(Ly')-Y_\rho(Ly)J_\rho(Ly')]$ times a bounded function of $y'$. Let $e(x)=\min(1,x^{1/2+\re\rho})$ and let $W_0(x)$ be the corresponding bound for $\sqrt x\,|Y_\rho(x)|$. As $W_0/e$ is decreasing, the kernel is at most $\frac CL\,e(Ly)W_0(Ly')$ for $y'\le y$, and $W_0e\le C(1+|\ln x|)x$ for $x<1$, $\le C$ for $x\ge1$. So, after normalisation, $g^+=\cos(Ly-\beta)+O(1/L)$ near $y=\delta$ with $\beta=\frac{\pi\rho}2+\frac\pi4$, and the derivative is that of the cosine up to $O(1)$. On the ray $y=e^{i\pi}y_1$ the same argument with $q(-y_1)$ gives $g^+=e^{2i\beta}[\cos(Ly_1-\beta)+O(1/L)]$. In the bases $(E_+,E_-)$ this says that $J$ maps $(e^{-i\beta},e^{i\beta})$ to $e^{2i\beta}(e^{i\beta},e^{-i\beta})$ up to $O(1/L)$. Together with the first column, $J_{22}=1$ and $k=e^{2i\beta}-e^{-2i\beta}=2i\sin2\beta=2i\cos\pi\rho$.
+
+(c) \emph{Full turns.} At a horizon a counterclockwise turn of $r$ is half a turn of $y$. As $q$ and $r$ are even, the solution $e^{\pm iLy}(1+\dots)$ near $-\delta$ is, as a function of $r$, the solution $E_\mp$ near $\delta$; and $G^{-1/4}$ is multiplied by $-i$. So in the basis $(E_+,E_-)$
+\[M_i=\begin{pmatrix}0&-i\\-i&2\cosh x_i\end{pmatrix}+O(1/L),\]
+because $-ik=2\cos(i\pi\om/\ka_i)=2\cosh x_i$. At $r=-\infty$ a counterclockwise turn of $z$ is a full turn of $y$, and $G^{-1/4}$ does not change. The second half of the turn leads from $-\delta$ to $\delta$ through the lower half plane. By complex conjugation of \eqref{half} it is $\bigl(\begin{smallmatrix}1&0\\k&1\end{smallmatrix}\bigr)+O(1/L)$. So
+\[M_\infty=\begin{pmatrix}1&0\\k&1\end{pmatrix}\begin{pmatrix}1&k\\0&1\end{pmatrix}+O(1/L)=\begin{pmatrix}1&k\\k&1+k^2\end{pmatrix}+O(1/L).\]
+
+(d) \emph{Products.} On the interval $(r_-,r_+)$ the solutions $E_\pm$ of the two ends are related by $E_+^{(+)}=jE_-^{(-)}$, $E_-^{(+)}=j^{-1}E_+^{(-)}$ with $j=e^{iL\Theta}$, up to $O(1/L)$, because $q$ is bounded between the ends. In the basis of the left end therefore $M_+=\bigl(\begin{smallmatrix}2h_+&-ij^{-2}\\-ij^2&0\end{smallmatrix}\bigr)+O(1/L)$, and $\tr M_-M_+=-(j^2+j^{-2})+O(1/L)$. On $(-\infty,r_o)$, with $j=e^{iL\Theta'}$, the monodromy around $r_o$ has the same form with $\cosh x_o$, and
+\[\tr M_oM_\infty=2\cosh x_o-ik(j^2+j^{-2})+O(1/L)=2\cosh x_o+4\cos(\pi\rho)\cos(2L\Theta')+O(1/L).\]
+$M_\infty$ belongs to a loop that is counterclockwise in $z=1/r$, that is, to a large clockwise circle in the $r$-plane. So a loop around $r_-,r_+,r_c$ that does not enclose $r_o$ has the monodromy $(M_oM_\infty)^{-1}$ or $(M_\infty M_o)^{-1}$, up to conjugation. All these have the same trace. Hence $\tr N=\tr M_oM_\infty$.
+\end{proof}
+
+\emph{Proof of Theorem \ref{T4}.} Suppose that $n_l=0$ on $(0,\infty)$ for infinitely many $l$. As $\tau_l>0$, the bracket in \eqref{long} vanishes for these $l$ and all $\om>0$. Choose a subsequence along which $\cos(2L\Theta)\to\mu_1$ and $\cos(\pi\rho)\cos(2L\Theta')\to\mu_2$. By Lemma~\ref{Ll}
+\begin{equation}\label{contra}
+\cosh(x_-+x_+-x_c)+\cosh x_o+2\mu_1\cosh x_c+2\mu_2=0\qquad\text{for all }\om>0 .
+\end{equation}
+Here $x_i=\pi\om/\ka_i$. The functions $\cosh(\alpha\om)$ for different $\alpha\ge0$ are linearly independent. The function $\cosh x_o$ has the coefficient $1$, and $\cosh(x_-+x_+-x_c)$ also has a positive coefficient. So $\cosh x_o$ can only be cancelled by $2\mu_1\cosh x_c$, and $\ka_o=\ka_c$. Then \eqref{sum} gives $\ka_+=\ka_-$, against \eqref{ineq}.\hfill$\qed$
+
+The functions $n_l$ are real-analytic in $\om>0$, so for $l\ge l_1$ their zeros are isolated.
+
+\section{The state: proofs of Theorem \ref{T1} and Corollary \ref{C1}}\label{sec:state}
+Let $m>0$, let $w$ be the two-point function of a Hadamard state on $\cM$, and write in the interior
+\begin{equation}\label{split}
+w=w_\sC+D+E,\qquad D=w_\sU-w_\sC,\quad E=w-w_\sU .
+\end{equation}
+For $k,j\ge0$ let $\cF_{kj}$ be the function $\cF$ of \eqref{lim} with the additional factors $\om^{2k}$ in the integral and $(l(l+1))^j$ in the sum, so $\cF=\cF_{00}$. By (Q2) these are real-analytic functions of $T\in\R$ and analytic functions of $\cos\gamma$ in a neighbourhood of $[-1,1]$. $\Delta$ is the Laplacian of the unit sphere.
+
+\begin{lemma}\label{Dlim}
+For all $k,j\ge0$, if $s,s'\to\infty$ with $v-v'=T$ fixed,
+\[\dd_t^k\dd_{t'}^k(-\Delta_{\theta'})^j\,\dd_v\dd_{v'}D(x,x')\ \longrightarrow\ \cF_{kj}(T,\gamma),\]
+and the left side is bounded uniformly in $s,s'\ge s_3$, $t,t'$ and the angles.
+\end{lemma}
+\begin{proof}
+The operators in front multiply the integrand of the $l$-th partial wave by $\om^{2k}(l(l+1))^j$. By (Q3) there is still an integrable majorant with a finite sum over $l$. For $s\to\infty$ $\mathcal Dp_-^+\to0$ and $\mathcal Dp_-^-+i\om e^{-i\om s}/r_-\to0$. The coefficient of $p_-^-\otimes\overline{p_-^-}$ in $D$ is $n_l$, and $e^{-i\om(t-t')}e^{-i\om(s-s')}=e^{-i\om T}$. The weight of the modes is $d\om/4\pi\om$, and the sum over the azimuthal number gives $\frac{2l+1}{4\pi}P_l(\cos\gamma)$. $D$ is symmetric and real, because $\sU$ and $\sC$ have the same commutator.
+\end{proof}
+
+\begin{lemma}\label{Elim}
+Let $u=u'$ be fixed. For all $k,j\ge0$ the function $\dd_t^k\dd_{t'}^k(-\Delta_{\theta'})^j\,\dd_v\dd_{v'}E(x,x')$ is bounded for large $v,v'$, and it tends to $0$ for $v,v'\to\infty$, uniformly in the angles.
+\end{lemma}
+\begin{proof}
+$E$ is a smooth solution of the field equation in both variables, because both two-point functions have Hadamard form and the same antisymmetric part. Let $\Sigma$ be a compact spacelike slice of $\{r_\#\le r\le r_c+\eps_1\}$ with $r_-<r_\#<r_+$, where $r_\#$ is so close to $r_-$ that \cite[Lemma~3.5]{BR} applies to the static hole for $r\le r_\#$. Both boundary pieces of this region are spacelike, and waves leave through them, so data on $\Sigma$ determine the solution in the future part $\cR$ of the region and in the part of the interior considered below. We choose $\Sigma$ so early that the past of the points $(u,v)$, $v$ large, meets $\{r=r_\#\}$ only in the future of $\Sigma$: this part of the past has $t\ge u+s(r_\#)$. The data of $E$ on $\Sigma\times\Sigma$ are smooth functions on a product of compact manifolds. So they are sums $\sum_ic_i\,a_i\otimes b_i$ with $\sum|c_i|<\infty$ and data $a_i,b_i$ that are bounded in every Sobolev norm (extend to closed manifolds and expand in eigenfunctions). Hence $E=\sum_ic_i\,\psi_i\otimes\psi_i'$ with solutions $\psi_i,\psi_i'$, and it is enough to show that $|\dd_v\psi(u,v,\theta)|\le\eta_1(v)$ with a function $\eta_1\to0$ that is the same for all solutions $\psi$ with data in a fixed bounded set. As $\dd_t$ and $\Delta$ commute with the equation, the derivatives in the lemma are covered.
+
+By (Q4) all derivatives of $\psi$ up to a given order at a point of $\{r=r_\#\}$ with time $t$ are at most $\eta(t)$, where $\eta$ is bounded and tends to $0$. For $\phi=r\psi$ the field equation is
+\begin{equation}\label{wave}
+\phi_{uv}=\cQ\phi,\qquad\cQ=\frac{|f|}4\Bigl(m^2-\frac\Delta{r^2}\Bigr)+\frac{r_{uv}}r,
+\end{equation}
+and the coefficients of $\cQ$ are $O(e^{-2\ka s})$. Let $s_\#=s(r_\#)$, $z=(u,v,\theta)$ and $z_\#=(v-2s_\#,v,\theta)$. By \cite[Lemma~3.5(b),(c)]{BR}, a consequence of an energy estimate and of integration of \eqref{wave} in $u$ at fixed $v$,
+\[|\dd_v\phi(z)-\dd_v\phi(z_\#)|\le C\int_{s_\#}^{s}e^{-2\ka\sigma}(1+\sigma)^qA_\sigma\,d\sigma,\qquad|\phi(z)|\le C(1+s)^q ,\]
+where $A_\sigma$ is the supremum of finitely many derivatives of $\phi$ on the part of $\{r=r_\#\}$ with $v-2\sigma-C\le t\le v$. For fixed $\sigma$ $A_\sigma\to0$ as $v\to\infty$, and $A_\sigma\le C$. By dominated convergence $\dd_v\phi(z)\to0$. Finally $\dd_v\psi=(\dd_v\phi-(\dd_vr)\psi)/r$ and $\dd_vr=\half f=O(e^{-2\ka s})$.
+\end{proof}
+If one uses the exponential decay in (Q4), one obtains $\eta_1(v)=Ce^{-\alpha v}$ with some $\alpha>0$. For coinciding points Lemma~\ref{Elim} is contained in the theorems of \cite{HWZ,HK}.
+
+\subsection{Proof of Theorem \ref{T1}}
+(a) Let $\gamma\in(0,\pi]$. In the space-time of $\sC$ the coordinates $U$ and $V$ do not decrease along future-directed causal curves. So a causal curve that joins two points with $V=0$ has $V=0$ everywhere; then it is a null generator of the horizon, and $\theta$ is constant on it. Hence $p(U,\theta)$ and $p(U,\theta')$ are not joined by a causal curve, and by (Q1) $w_\sC$ is smooth near this pair, in the coordinates $(U,V,\theta)$. So $\dd_v\dd_{v'}w_\sC=\ka^2VV'\dd_V\dd_{V'}w_\sC\to0$. By the same argument with $U$ in place of $V$ the points $x,x'$ of Theorem~\ref{T1} are not joined by a causal curve, so $w$ is smooth near them. With \eqref{split}, Lemma~\ref{Dlim} and Lemma~\ref{Elim}
+\begin{equation}\label{limv}
+\dd_v\dd_{v'}w(x,x')\longrightarrow\cF(T,\gamma)\qquad(v,v'\to\infty,\ v-v'=T,\ u=u'),
+\end{equation}
+and the left side is bounded for large $v,v'$ and fixed $\gamma$. This is \eqref{lim}.
+
+(b) Suppose $\cF(\cdot,\gamma)=0$ for infinitely many $\gamma$. For every $i$ the function $\dd_T^{2i}\cF(0,\gamma)$ is an analytic function of $\cos\gamma$ near $[-1,1]$ with infinitely many zeros in $[-1,1]$. So it vanishes. As $\cF$ is analytic and even in $T$, $\cF=0$. The Legendre polynomials are orthogonal, so $\int_0^\infty\om n_l(\om)\cos(\om T)\,d\om=0$ for all $l$ and $T$, and therefore $n_l=0$ for all $l$. This contradicts Theorem~\ref{T4}.
+
+(c) Fix $U$, $\theta$, $\theta'$ with $\gamma\notin E$, and write $w(v,v')$. For $a,b>0$
+\begin{multline}\label{incr}
+w(v+a,v'+b)-w(v+a,v')-w(v,v'+b)+w(v,v')\\
+=\int_0^a\!\!\int_0^b(\dd_v\dd_{v'}w)(v+\alpha,v'+\beta)\,d\beta\,d\alpha\ \longrightarrow\ \int_0^a\!\!\int_0^b\cF(T+\alpha-\beta,\gamma)\,d\beta\,d\alpha
+\end{multline}
+for $v,v'\to\infty$, $v-v'=T$, by \eqref{limv} and dominated convergence. There is $T$ with $\cF(T,\gamma)\ne0$, and for small $a=b$ the right side is not zero. If $w(x,x')$ had a limit for $x\to p(U,\theta)$, $x'\to p(U,\theta')$, all four terms on the left would tend to it, and the left side would tend to $0$.\hfill$\qed$
+
+In words: whenever the distances $|V|$, $|V'|$ to the horizon shrink by a fixed factor, the field still changes by an amount that does not go to zero, and these changes are correlated between different directions, with correlations that are the same in every Hadamard state.
+
+\subsection{Proof of Corollary \ref{C1}}
+\begin{lemma}\label{ext}
+Under the assumptions of Corollary~\ref{C1} the coordinates $(u,r,\theta)$ of the interior extend to a smooth chart of $\cM'$ near $p$, in which $p$ has $r=r_-$ and the metric for $r\ge r_-$ is $-f\,du^2-2\,du\,dr+r^2d\sigma^2$.
+\end{lemma}
+\begin{proof}
+In the interior $dv=du+2dr/f$, so the metric has this form. The lines on which $u$ and $\theta$ are constant are null geodesics, and $r$ is an affine parameter. Let $u_0,\theta_0$ belong to the given line. It is a geodesic of $\cM'$ that converges to $p$ at a finite value of its affine parameter, so it can be continued as a geodesic beyond $p$. By continuous dependence there is $\eps_2>0$ such that for $(u,\theta)$ near $(u_0,\theta_0)$ and a fixed $r_1\in(r_-,r_+)$ the geodesic of $\cM'$ that starts at $(u,r_1,\theta)$ with the velocity $-\dd_r$ exists for $r_--\eps_2<r\le r_1$. This defines a smooth map $\Psi(u,r,\theta)$ into $\cM'$, which for $r>r_-$ is the given embedding. The pull-back of the metric of $\cM'$ under $\Psi$ is smooth and equal to $-f\,du^2-2\,du\,dr+r^2d\sigma^2$ for $r>r_-$, so also for $r=r_-$. There it is not degenerate. So $\Psi$ is a local diffeomorphism near $(u_0,r_-,\theta_0)$.
+\end{proof}
+The functions $U$ and $V$ are smooth functions of $(u,r)$ near $r=r_-$, and $V=0$ corresponds to $r=r_-$. Let a state on a neighbourhood $O$ of $p$ agree with the given one in the interior. Let $p'$ be the point of $\cM'$ with the same $u$, $r=r_-$ and an angle $\gamma\notin E$ to $p$. As $E$ is finite, $\gamma$ can be as small as we like. In a geodesically convex neighbourhood of $p$ the squared length of the geodesic from $p$ to $p'$ is $r_-^2\gamma^2(1+o(1))>0$ for $\gamma\to0$. So $p$ and $p'$ are spacelike separated there. By Theorem~\ref{T1}(c) the two-point function has no limit at $(p,p')$ from the interior, so it is not continuous there. The two-point function of a Hadamard state is smooth at such pairs.\hfill$\qed$
+
+\subsection{Local observables and correlations of the flux}
+The derivative $\dd_t=\ka(U\dd_U-V\dd_V)$ and the Laplacian of the sphere are smooth across the horizon. For $k,j\ge0$ let
+\[\cQ_{kj}(x)=\bigl\langle{:}\,(\dd_V\dd_t^k\Phi)\,(\dd_V\dd_t^k(-\Delta)^j\Phi)\,{:}\bigr\rangle(x)\]
+be the expectation value that is renormalised by subtracting the Hadamard parametrix, before the points coincide. $\cQ_{00}$ is the mean flux. The other $\cQ_{kj}$ are Wick squares of the same kind with more derivatives.
+
+\begin{proposition}\label{wick}
+Let $m>0$. In every Hadamard state on $\cM$, for fixed $U$ and $V\to0$,
+\begin{equation}\label{qkj}
+V^2\,\cQ_{kj}\ \longrightarrow\ q_{kj}=\frac1{16\pi^2r_-^2\ka^2}\sum_{l\ge0}(2l+1)\,(l(l+1))^j\int_0^\infty\om^{2k+1}n_l(\om)\,d\om .
+\end{equation}
+For every subextremal RNdS hole with $Q\ne0$ and every $m>0$ at least one of the numbers $q_{kj}$ is different from zero. So where the mean flux has $K=0$ another observable of this list diverges like $V^{-2}$. In a state that is Hadamard across the inner horizon all $\cQ_{kj}$ are bounded there.
+\end{proposition}
+\begin{proof}
+The last sentence is clear, and it applies to $\sC$. So \eqref{qkj} follows from \eqref{split} and Lemmas~\ref{Dlim} and \ref{Elim} at coinciding points. Suppose all $q_{kj}$ vanish. Fix $k$ and let $h(\gamma)=\cF_{k0}(0,\gamma)$. This is an analytic function on the sphere that depends only on the distance $\gamma$ from a pole, and $(\Delta^jh)(0)=0$ for all $j$. As $\Delta\gamma^{2i}=4i^2\gamma^{2i-2}+O(\gamma^{2i})$, all Taylor coefficients of $h$ at $\gamma=0$ vanish, so $h=0$ and $\int_0^\infty\om^{2k+1}n_l\,d\om=0$ for all $l$. If this holds for all $k$, the analytic function $\int_0^\infty\om n_l\cos(\om T)d\om$ of $T$ has all derivatives equal to zero at $T=0$. So $n_l=0$ for all $l$, against Theorem~\ref{T4}.
+\end{proof}
+The moments in \eqref{qkj} are those of \cite[Conclusion~1]{HWZ}. We do not know how large $k$ and $j$ have to be. That the leading divergence of quadratic observables does not depend on the state is also remarked in \cite[Section~V]{HK}.
+
+\begin{remark}[correlations of the flux]\label{corr}
+In a quasi-free state $\langle T_{VV}(x)T_{VV}(x')\rangle-\langle T_{VV}(x)\rangle\langle T_{VV}(x')\rangle=2(\dd_V\dd_{V'}w(x,x'))^2$ for the minimal tensor $T_{VV}=(\dd_V\Phi)^2$ and spacelike separated points. So for $x,x'$ as in Theorem~\ref{T1}(a) it behaves like
+\begin{equation}\label{correq}
+\frac{2\,\cF(T,\gamma)^2}{\ka^4\,V^2V'^2},\qquad\frac{V'}V=e^{\ka T} .
+\end{equation}
+For $V=V'$ this is the result of Klein and Zahn \cite[eqs.~(4), (16)]{KZ}. By Theorem~\ref{T1} and analyticity $\cF\ne0$ for almost all $(T,\gamma)$. So for every hole and every $m>0$, also if $K=0$, the correlations diverge for almost every ratio $V'/V$ and almost every angle. For $V=V'$ we cannot prove this. There the coefficient is $\cF(0,\gamma)$, and we cannot exclude that $\int_0^\infty\om n_l\,d\om=0$ for all $l$ at some hole. For $\xi\ne0$ the improved stress tensor contains further terms of the same order \cite[Section~10]{QCH}; Theorem~\ref{T1} and Proposition~\ref{wick} do not depend on them.
+\end{remark}
+
+\section{Zeros of the mean flux: proof of Theorem \ref{T2}}\label{sec:zeros}
+Part (a) is Proposition~\ref{sign}. In this section $m^2=2H^2=\frac23\La$, and we choose the unit of length such that $r_+=1$. We consider holes with $r_c\to\infty$ and
+\[\vartheta:=\ka_-/\ka_c\quad\text{in a fixed compact subset of }(0,\infty).\]
+
+\begin{proposition}\label{double}
+In this limit, uniformly in $\vartheta$,
+\begin{equation}\label{dbl}
+16\pi^2r_-^2\,K=H^4\Bigl[\frac{1-\vartheta^4}{30}+o(1)\Bigr].
+\end{equation}
+\end{proposition}
+So $K\approx(\ka_c^4-\ka_-^4)/480\pi^2$. For $\vartheta\to\infty$ this becomes the law $-\ka_-^4/480\pi^2$ of \cite{ZO}.
+
+\smallskip\emph{Proof of Theorem \ref{T2}(b),(c) from Proposition \ref{double}.} Fix $M$ and $\La$ with $\La M^2<\frac19$. For $0<|Q|<Q_{\max}$ there are three horizons. The ratio $\ka_-/\ka_c$ is a continuous function of $|Q|$. It tends to $\infty$ for $Q\to0$, where $r_-\to0$ and $\ka_-\to\infty$, and to $0$ for $|Q|\to Q_{\max}$, where $r_-$ and $r_+$ merge. So there are charges $Q_1,Q_2$ with the ratios $1$ and $2$. Always $r_+<3M$, and $Hr_c\to1$ for $\La M^2\to0$ uniformly in the charge, so $r_c/r_+\to\infty$. By Proposition~\ref{double} $K<0$ at $Q_2$ if $\La M^2$ is small, and $K>0$ at $Q_1$ by (a). $Q_1$ and $Q_2$ do not depend on the mass of the field, and $K$ is a continuous function of the hole and of $m^2$ \cite[Theorem~3]{QCH}. So the signs persist for $m^2$ in an open interval around $\frac23\La$, and for each such $m^2$ there is a charge between $Q_1$ and $Q_2$ with $K=0$. For (c): if $K=0$ and $\vartheta\le2$, then $\vartheta>1$ by (a), and \eqref{dbl} gives $\vartheta\to1$.\hfill$\qed$
+
+\subsection{Preparations}
+$C,c>0$ are constants that do not depend on $l,\om,H,\vartheta$. Let $\eps=1-r_-$. From $H^2(r_-^2+1+r_c^2+r_-+r_-r_c+r_c)=1$ we get $Hr_c<1$, $Hr_c\to1$. By the factorisation of $F$
+\[\ka_c=\frac{H^2(r_c-r_-)(r_c-1)(2r_c+1+r_-)}{2r_c^2},\qquad\ka_-=\frac{H^2(1-r_-)(r_c-r_-)(2r_-+1+r_c)}{2r_-^2},\]
+so $\ka_c/H\to1$, $\ka_-\to0$, $\eps\to0$, $\eps/H\to2\vartheta$ and $\ka_+/\ka_-\to1$. By \eqref{sum} $1/\ka_+-1/\ka_-=1/\ka_c-1/\ka_o$. Both $\ka_c$ and $\ka_o$ are $H^2r_c(1+O(1/r_c))$, so this difference is bounded. $M$ and $Q^2$ tend to $1$. As $f'(1)=2\ka_+$, $M-Q^2=\ka_++H^2>0$. In \eqref{V} now
+\begin{equation}\label{W}
+W=\frac{l(l+1)}{r^2}+\frac{2(Mr-Q^2)}{r^4}>0\qquad(r\ge1),\qquad Mr-Q^2\le C(r-1+\eps+H^2).
+\end{equation}
+By \eqref{short}, with $\tau_l,B_l$ from \eqref{scat},
+\begin{equation}\label{two}
+\om n_l=\om\tau_l(c_c-c_-)+2\om\tau_lB_l\,c_c .
+\end{equation}
+We use $c_c\le C(1+H/\om)$, $|c_c-c_-|\le C\frac H\om e^{-c\om/H}$ and $1/(s_+s_-)\le C\frac{H^2}{\om^2}e^{-c\om/H}$.
+
+\emph{Interior.} On the circle $|r-1|=\half$, which encloses $r_-$ and $r_+$ and no other root, $1/|F|\le C$. So $|\tr M_-M_+|\le Ce^{C_1(l+1+|\om|)}$ for complex $\om$, and by \eqref{BD}
+\begin{equation}\label{B1}
+B_l\le C\,e^{C_1(l+1+\om)}/(s_+s_-)\qquad(\om>0,\ l\ge0).
+\end{equation}
+For $l=0$ the even entire function $D_0$ is bounded on $|\om|\le1$, so $|D_0(\om)-D_0(0)|\le C\om^2$ for real $\om\le1$. In the limit the coefficients of \eqref{rad} with $\om=0$ converge on the circle to those of $((r-1)^2\chi')'=0$, whose solutions $1$ and $(r-1)^{-1}$ have no monodromy. So $\tr M_-M_+\to2$ at $\om=0$ and $D_0(0)\to0$:
+\begin{equation}\label{B2}
+B_0\le C(\om^2+\zeta)/(s_+s_-)\qquad(0<\om\le1),\qquad\zeta\to0 .
+\end{equation}
+
+\subsection{The exterior for $l\ge1$}
+\begin{lemma}\label{U}
+There are $c_2,C_6,H_0>0$ with $\tau_l\le C\om^2\bigl(C_6(\om/l+H)\bigr)^l$ for $l\ge1$, $0<\om\le c_2l$, $H\le H_0$.
+\end{lemma}
+\begin{proof}
+By \eqref{scat} $\tau_l=4\om^2/|[p,q]|^2$ with $p=p_+^-$, $q=p_c^+$.
+
+(i) \emph{Shape of $\cV=fW$.} For $1\le r\le1/2H$ one has $f\ge c\,(r-1)(r-1+\eps)/r^2$. There is $c_8>0$ with $\dd_r\ln\cV\ge c/(r-1)$ on $(1,1+c_8)$, because $|W'/W|\le C$. On $[1+c_8,1/2H]$ $\cV\ge cl^2/r^2$. For $r\ge C$ $\cV$ is decreasing: there $W'\le-2l(l+1)/r^3$ and $f'\le2M/r^2$; if $f\ge\half$, then $\cV'\le\frac{2M}{r^2}W-\frac{l(l+1)}{r^3}<0$, and if $f<\half$, then $r\ge1/2H$ and $f'\le2M/r^2-2H^2r<0$. So for $\om\le c_2l$ the set $\{\cV>\om^2\}$ is one interval $(s_t,s_t')$ with $r(s_t)<1+c_8$, and $\cV\ge2\om^2$ for $1+c_8\le r\le r_3:=c_{10}\min(l/\om,1/H)$.
+
+(ii) \emph{Left end.} For $s\le s_t$ the function $|p_s|^2+(\om^2-\cV)|p|^2$ does not increase, and it is $2\om^2$ at $-\infty$. So $|p_s|\le\sqrt2\,\om$, and $|p|\le2$ where $\cV\le\half\om^2$. On $\{\half\om^2\le\cV\le\om^2\}$ $\dd_s\ln\cV\ge c(r-1+\eps)$, and at its left end $\om^2\le Cl^2(r-1+\eps)^2$. So its $s$-length is at most $Cl/\om$, and $|p(s_t)|\le Cl$.
+
+(iii) \emph{The function $b=\re(\bar pp_s)$.} We have $\im(\bar pp_s)=-\om$, so $|p|^2|p_s|^2=b^2+\om^2$, and in the barrier
+\[b_s=|p_s|^2+(\cV-\om^2)|p|^2\ge2(\cV-\om^2)^{1/2}(b^2+\om^2)^{1/2} .\]
+So $\arsinh(b/\om)$ grows at least at the rate $2(\cV-\om^2)^{1/2}$, starting from a value $\ge-C-\ln(l+1)$. Since $\int(\cV-\om^2)^{1/2}ds\ge cl\ln(r/2)$ between $2$ and $r\le r_3$, there is a constant $C_4$ such that $b\ge0$ for $r\ge C_4$. At the first barrier point with $b\ge0$ we have $|p|^2\ge\half$: if $b(s_t)<0$, then $|p_s|^2$ decreases as long as $b<0$, so there $|p_s|^2\le2\om^2$ and $|p|^2=(\om^2+b^2)/|p_s|^2\ge\half$; if $b(s_t)\ge0$, the same formula holds at $s_t$. After this point $|p|$ does not decrease.
+
+(iv) \emph{Growth.} $h=|p|$ satisfies $h_{ss}=(\cV-\om^2)h+\om^2h^{-3}$. Let $k=1+l/2$, $X=r/C_4$ and $\hat z=\bigl[\frac l2X^k+kX^{-l/2}\bigr]/(k+\frac l2)$. Then $\hat z=1$, $\hat z_s=0$ at $r=C_4$, and as $k(k-1)=\frac l2(\frac l2+1)$,
+\[\hat z_{ss}\le\Bigl[\Bigl(\frac{l^2}4+\frac l2\Bigr)\frac{f^2}{r^2}+\Bigl(1+\frac l2\Bigr)\frac{f|f'|}r\Bigr]\hat z .\]
+On $[C_4,r_2]$ with $r_2=c_5\min(l/\om,1/H)$ we have $\half\le f\le1$, $r|f'|\le C/C_4+2c_5^2$ and $\om^2r^2\le c_5^2l^2$. As $l(l+1)-\frac{l^2}4-\frac l2\ge\frac34l^2$, the right side is at most $(\cV-\om^2)\hat z$ if $C_4$ is large and $c_5$ small. So $h_s\hat z-h\hat z_s$ does not decrease, $h\ge\hat z/\sqrt2$, $h_s/h\ge\hat z_s/\hat z\ge c/r$ for $X\ge2$, and
+\[h_s(r_2)\ge\frac c{r_2}\Bigl(\frac{r_2}{C_4}\Bigr)^{1+l/2}.\]
+
+(v) \emph{Right end.} For $s\ge s_t'$ the function $|q_s|^2+(\om^2-\cV)|q|^2$ does not decrease and has the limit $2\om^2$. The set $\{\half\om^2\le\cV\le\om^2\}$ to the right of $s_t'$ has $s$-length at most $Cl/\om$: for $r\le1/2H$ we have $-\dd_s\ln\cV\ge c/r$ and $r\le Cl/\om$, for $r\ge1/2H$ we have $-\dd_s\ln\cV\ge-f'\ge cH$ and $\om\le ClH$. So $|q(s_t')|\le Cl$. As in (iii), going to the left, $\re(\bar qq_s)\le0$ at $r_2$ if $c_5/c_{10}$ is small, and $|q(r_2)|^2\ge\half$. Therefore
+\[|[p,q]|\ge|p||q|\bigl(\dd_s\ln|p|-\dd_s\ln|q|\bigr)\ge\tfrac1{\sqrt2}\,h_s(r_2),\qquad\tau_l\le C\om^2r_2^2\Bigl(\frac{C_4}{r_2}\Bigr)^{2+l},\]
+and $1/r_2\le(\om/l+H)/c_5$.
+\end{proof}
+
+\subsection{The exterior for $l=0$}
+\begin{lemma}\label{Vl}
+$\tau_0/\om^2\to4$ if $\om\to0$ and $H\to0$, uniformly in $\vartheta$. In particular $\tau_0\le C\om^2$ for $\om\le c_7$, $H\le H_0$.
+\end{lemma}
+\begin{proof}
+\emph{From the cosmological horizon to a large radius $K_0$.} Here $W\le Cr^{-3}$. For $r'>r\ge K_0$ the distance $s(r')-s(r)$ is at most $2r'$ if $r'\le1/2H$, and at most $\frac CH(1+|\ln(1-r'/r_c)|)$ otherwise. So $\int(s(r')-s(K_0))\,\cV\,ds'=\int(s(r')-s(K_0))W\,dr'\le C(K_0^{-1}+H)$ and $\int\cV\,ds\le CK_0^{-2}$. The Volterra equation with the kernel $\sin(\om(s-s'))/\om$, which is at most $|s-s'|$, gives at $r=K_0$
+\begin{equation}\label{qK}
+q=p_c^+=e^{i\om s}\bigl(1+O(K_0^{-1}+H)\bigr),\qquad|q_s|\le C(\om+K_0^{-2}).
+\end{equation}
+
+\emph{From the event horizon to $K_0$.} Let $\chi=p_+^-/r$ and $y=F\chi'$, so $y'=(m^2r^2-\om^2r^4/F)\chi$. Claim: for every $K_0$ and $\eta>0$ there are $c_7,H_0$ with
+\begin{equation}\label{claim}
+\bigl|\chi(K_0)-e^{i\alpha}\bigr|\le\eta,\qquad|y(K_0)|\le\eta\qquad(\om\le c_7,\ H\le H_0),\quad\alpha\in\R .
+\end{equation}
+Let $0<q_1<\half$. For $1<r\le1+q_1$ the Volterra equation for $p=p_+^-$ contains
+\[\int_1^r(s(r)-s(r'))W\,dr'\le C\int_0^{q_1}(x+\eps+H^2)\min\Bigl(\frac1x,\frac1\eps\ln\Bigl(1+\frac\eps x\Bigr)\Bigr)dx\le C\bigl(q_1+\eps\ln\tfrac1\eps+H^2\ln\tfrac1\eps\bigr),\]
+because $f\ge c\,x(x+\eps)$ at $r=1+x$. So $p=e^{-i\om s}+O(q_1)+o(1)$, and $|p_s|\le\om+C\int W\,dr\le\om+C(q_1^2+\eps+H^2)$. With $y=rp_s-fp$ and $f\le Cx(x+\eps)$ we get $|y|\le C(\om+q_1^2+\eps+H^2)$ at $r=1+q_1$. From there to $K_0$ we have $\int dr/F\le C/q_1$. So $y$ changes by at most $C(K_0,q_1)(H^2+\om^2)$, and $\chi$ by at most $C(q_1+(\om+\eps+H^2)/q_1)+C(K_0,q_1)(H^2+\om^2)$. Choose first $q_1$ small, then $\om$ and $H$ small. This is \eqref{claim}.
+
+\emph{Wronskian.} At $r=K_0$ we have $p=r\chi$ and $p_s=f\chi+y/r$. So
+\[[p,q]=pq_s-qp_s=-f\chi q+O\bigl(K_0(\om+K_0^{-2})\bigr)+O(\eta/K_0).\]
+As $f(K_0)=1+O(1/K_0)$ for small $H$, $|[p,q]|=1+O(1/K_0+K_0\om+\eta+H)$. Since $K_0$ is arbitrary, $\tau_0=4\om^2/|[p,q]|^2$ gives the claim.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{double}}
+We sum \eqref{two} with the weights $2l+1$.
+
+(I) $\om\ge H^{1/2}$. By \eqref{B1} $|\om n_l|\le C(1+\om)^2\,\tau_l\,e^{C_1(l+1+\om)-c\om/H}$. For $l\le C_2\om$ and for $l=0$ use $\tau_l\le1$. For $l>C_2\om$, $l\ge1$, Lemma~\ref{U} with a large $C_2$ gives $\tau_l\le C\om^2e^{-(C_1+1)l}$. The sum of the integrals is $O(e^{-cH^{-1/2}})$.
+
+(II) $\om\le H^{1/2}$, $l\ge1$. Here $\tau_l\le C\om^2(CH^{1/2})^l$. The first part of \eqref{two} is at most $C\om^2H\,e^{-c\om/H}(CH^{1/2})^l$, the second, by \eqref{B1}, at most $C(\om H^2+H^3)\,e^{-c\om/H}(CH^{1/2})^l$. Both integrals are at most $CH^4(CH^{1/2})^l$. The sum over $l\ge1$ is $O(H^{4.5})$.
+
+(III) $\om\le H^{1/2}$, $l=0$, second part. By \eqref{B2} and Lemma~\ref{Vl} it is at most $C\om^3(\om^2+\zeta)\frac{H^2}{\om^2}\bigl(1+\frac H\om\bigr)e^{-c\om/H}$, and the integral is $O(H^6+\zeta H^4)=o(H^4)$.
+
+(IV) $l=0$, first part. Put $\om=\nu H$. The integral is
+\[H^4\int_0^{H^{-1/2}}\nu\,\frac{\tau_0(\nu H)}{H^2}\Bigl[\coth\frac{\pi\nu H}{\ka_c}-\coth\frac{\pi\nu H}{\ka_-}\Bigr]d\nu .\]
+The integrand is at most $C\nu^2e^{-c\nu}$, and by Lemma~\ref{Vl} it tends to $4\nu^3[\coth\pi\nu-\coth(\pi\nu/\vartheta)]$. With $\int_0^\infty\nu^3(e^{2\pi\nu/a}-1)^{-1}d\nu=a^4/240$ the integral tends to $8(1-\vartheta^4)/240=(1-\vartheta^4)/30$. Uniformity in $\vartheta$ follows by taking convergent sequences.\hfill$\qed$
+
+\begin{remark}\label{m0}
+For $m=0$ the number $K$ is defined by the same sum, but it is not the coefficient of a mean flux, because the Unruh state of the undifferentiated massless field does not exist for $l=0$. The bracket in \eqref{dbl} should then be $(1-\vartheta^2)(11+\vartheta^2)/30$. We have checked this only numerically and do not use it.
+\end{remark}
+
+\begin{remark}[numerical example]\label{ex}
+For $r_c/r_+=20$ and $m^2=\frac23\La$ the program finds $K=0$ at $\ka_-/\ka_c=1.02669$, $|Q|/M=1.000264$. There the sum over $l$ of $(2l+1)\int\om(\om^2+\ka_-^2)n_l\,d\om$ is not zero; it is $0.43$ of the same sum with $|n_l|$. So at this hole the observable $\cQ_{10}$ of Proposition~\ref{wick} diverges.
+\end{remark}
+
+\section{Holes that settle down}\label{sec:settle}
+The companion paper \cite{BR} treats spherically symmetric metrics $g$ that approach a static hole $g_0$. We use its class $\cG_\beta(\delta)$ \cite[Section~2.2]{BR} with an RNdS hole $g_0$. In short: $\beta>1$ and $\delta$ is a decreasing integrable function; in the region $r\ge r_1$, $r_1>r_-$, $g$ differs from $g_0$ by $O(\delta(\tau))$ with all derivatives at the time $\tau$. Near the inner horizon $g=\Omega^2du\,dv+r^2d\sigma^2$, and the deviations of $\ln\Omega^2$ and $r$ from $g_0$ are sums of a part that is smooth up to $V=0$ and a part of size $\delta(u)|UV|^\beta$ with conormal bounds. The metric extends to $V=0$ in the class $C^1$. Let $r_\infty(u)$ be the area radius of the inner horizon at $u$. No field equation is assumed. For a point $(u,\theta)$ with $u\ge u_0$ let $p(u,\theta)$ be the point with $V=0$.
+
+\begin{theorem}\label{T5}
+Let $m>0$, let $g$ be in this class for a subextremal RNdS hole $g_0$ with $Q\ne0$, and let $w$ be the two-point function of any Hadamard state on $(\cM,g)$, where $\cM$ is now the region of \cite[Section~2.2]{BR}. Let $\cF$ and $E$ belong to $g_0$ and $m$ as in Theorem~\ref{T1}. For $u=u'\ge u_0$, an angle $\gamma\in(0,\pi]$ and $v-v'=T$ fixed
+\begin{equation}\label{limset}
+\dd_v\dd_{v'}w(x,x')\ \longrightarrow\ \frac{r_-^2}{r_\infty(u)^2}\,\cF(T,\gamma)\qquad(v,v'\to\infty).
+\end{equation}
+For $\gamma\notin E$ the numbers $w(x,x')$ have no limit for $x\to p(u,\theta)$, $x'\to p(u,\theta')$. So no extension of the state has a two-point function that is continuous at these pairs of points of the inner horizon. This holds for every $g_0$, also if $K(g_0,m)=0$.
+\end{theorem}
+\begin{proof}
+We follow \cite[Sections~5 and 6]{BR}, where the case of coinciding points is treated, and list what changes for a pair with the same $u$, a fixed angle $\gamma>0$ and $|v-v'|=|T|$. The letters are those of \cite{BR}; $s_0$ is a large constant, all limits are for $v,v'\to\infty$, and constants may depend on $\gamma$ and $T$.
+
+\emph{Transport for pairs.} Let $\Phi(x,x')$ solve \cite[(3.6)]{BR}, that is \eqref{wave} for the metric $g$ or $g_0$, in both variables for $s\ge s'$, and let $z=(v-2s',v)$, $z'=(v'-2s',v')$ be the points with $s=s'$ on the same lines $v=$ const and with the same angles. Integration in $u$ in both variables gives $\dd_v\dd_{v'}\Phi(x,x')-\dd_v\dd_{v'}\Phi(z,z')$ as a sum of two single integrals of $\cQ\dd_{v'}\Phi$ and $\dd_v\cQ'\Phi$, with one point fixed at $z'$ or $z$, and of the double integral of $\cQ\cQ'\Phi$. By \cite[Lemma~3.5(b),(c)]{BR} in each variable the integrands are at most
+\begin{equation}\label{pairs}
+Ce^{-2\ka(\sigma+\sigma')}(1+\sigma)^q(1+\sigma')^qA_{\sigma\sigma'},
+\end{equation}
+with $\sigma'=s'$ or $\sigma=s'$ in the single integrals, where $A_{\sigma\sigma'}$ is the supremum of finitely many derivatives of $\Phi$ on pairs of points of $\{s=s'\}$ in the pasts of $(v-2\sigma,v)$ and $(v'-2\sigma',v')$, slightly enlarged. For fixed $\sigma,\sigma'$ these pairs have bounded time differences, and their times tend to infinity with $v$.
+
+\emph{Decomposition.} For $s\ge s_0+2$ let $w=w_{\sC^g}+D_1+D_2$ as in \cite[(6.1)]{BR}: $\sC^g$ and $\sU^\zeta$ are the states on the metric $g^\zeta$, which equals $g$ for $s\ge s_0+1$ and $g_0$ for $s\le s_0$, that agree with the comparison state $\sC$ and with $\sU$ for $s<s_0$; $D_1=w-w_{\sU^\zeta}$ and $D_2=w_{\sU^\zeta}-w_{\sC^g}$.
+
+\emph{$D_1$.} On $s=s_0+\frac32$ it is bounded with all derivatives, and it tends to $0$ on pairs whose times tend to infinity with bounded difference \cite[Section~6]{BR}. So \eqref{pairs} and dominated convergence give $\dd_v\dd_{v'}(rr'D_1)(x,x')\to0$.
+
+\emph{$D_2$.} It equals $D_0=w_\sU-w_\sC$ on $s\le s_0$. Fix $d>1$. On $s_0\le s\le s_0+d$ the metric tends to $g_0$ as $v\to\infty$, so at the points $z,z'$ with $s'=s_0+d$ the function $\dd_v\dd_{v'}(rr'D_2)$ tends to the value of $\dd_v\dd_{v'}(\bar r\bar r'D_0)$ for the static hole. On $s=s'$ all derivatives of $D_2$ and of $D_0$ are bounded by a power of $s'$. So by \eqref{pairs}, up to $x,x'$ both functions change by at most $Ce^{-2\ka d}(1+d)^q$. By Lemma~\ref{Dlim} and since $\dd_v\dd_{v'}w_\sC\to0$ for pairs with $\gamma>0$, for every comparison state that is Hadamard across the inner horizon, $\dd_v\dd_{v'}(\bar r\bar r'D_0)\to r_-^2\cF(T,\gamma)$. As $d$ is arbitrary, $\dd_v\dd_{v'}(rr'D_2)(x,x')\to r_-^2\cF(T,\gamma)$.
+
+\emph{$\sC^g$, smooth part of the deviation} \cite[Proposition~5.2, Step~S]{BR}. Let $\sC^b$ be the states used there, whose metrics $g^b$ are smooth up to $V=0$. In the frame $b$, that is with $V_b=e^{\ka b}V$, the local Hadamard norms of $\sC^b$ on $u\in[b,b+1]$ are bounded up to $V=0$, uniformly in $b$. For two points with the same $u$ and the angle $\gamma$ the squared distance is bounded below by $c\gamma^2$ near $V=0$. So $w_{\sC^b}$ is bounded there with its derivatives, by the Hadamard form for small $\gamma$ and by \cite[Lemma~3.1]{BR} for the others, and
+\[|\dd_v\dd_{v'}w_{\sC^b}(x,x')|\le C_\gamma e^{-\ka(v-b)-\ka(v'-b)} .\]
+The differences $F_b=w_{\sC^{b+1}}-w_{\sC^b}$ satisfy the hypothesis of \cite[Lemma~3.6]{BR} in each variable, for all pairs, with $A=C\delta(b)$. This is shown in \cite{BR}. So $|\dd_v\dd_{v'}F_b(x,x')|\le C\delta(b)e^{-\ka(v-b)-\ka(v'-b)}$ for $u\le b+1$. For $v,v'\ge b+\half+2s_0$ this is the lemma. If $v$ or $v'$ is smaller, one integrates \eqref{wave} from $\{s=s_0\}$ instead of $\{u=b+\half\}$; for $b\le\max(v,v')$ and $|v-v'|=|T|$ this changes only the constant. For $b\ge\max(v,v')$ one has $F_b=0$ near $(x,x')$. The sum over $b$ from the integer part of $u$ on tends to $0$, because $\delta(b)\to0$ and the weights add up near $b\approx v$. Hence $\dd_v\dd_{v'}w_{\sC^S}(x,x')\to0$, where $\sC^S$ belongs to the metric with the smooth part of the deviation only.
+
+\emph{$\sC^g$, part of size $|V|^\beta$} \cite[Proposition~5.2, Step~C]{BR}. Here the layers $s\approx s_0+n$ are switched on one after the other, beginning at the deep end. In coordinates scaled with $c_n=e^{-\ka n}$ the two states of the layer $n$ differ by $O(\mu_n)$, $\mu_n=C\delta(u-1)e^{-2\beta\ka n}$, together with their derivatives, for neighbouring pairs after subtraction of the parametrices and for the other pairs directly, and this holds also for a time $3+|T|$ instead of $3$. For a fixed angle $\gamma>0$ the points are neighbours in the scaled geometry for finitely many $n$ only, and there the difference of the parametrices is also $O(\mu_n)$, because the squared distance is not small. Scaling back, the difference $d_n$ of the two-point functions satisfies $|\dd_v\dd_{v'}d_n(x,x')|\le C_\gamma e^{2\ka n}\mu_n=C_\gamma\delta(u-1)e^{-2(\beta-1)\ka n}$ in the layer. On the slice $s'=s_0+n+\frac32$ below it the derivatives of $d_n$ along the sphere are bounded in this way only with the factor $c_n$. So one uses \cite[Lemma~3.5(b)]{BR} from this slice on, that is \eqref{pairs} with $\sigma-s'$ and $\sigma'-s'$ in place of $\sigma$ and $\sigma'$, and gets the bound \cite[(5.9)]{BR} in both variables. As in \cite{BR}, $\beta>1$ gives a convergent majorant for the sum over $n$, and each term tends to $0$. So $\dd_v\dd_{v'}w_{\sC^g}(x,x')\to0$.
+
+\emph{Conclusion.} $\dd_vr=O(e^{-2\ka s})$, while $D_1$, $D_2$ and their derivatives grow at most like powers of $s$. So the factors $r,r'$ can be taken out, and they tend to $r_\infty(u)$. This gives \eqref{limset}. All bounds are uniform for $T$ in bounded sets, so the argument of \eqref{incr} applies.
+\end{proof}
+In \cite[Corollary~3]{BR} it is shown, under assumptions stated there, that for fixed $\hbar$ a solution of the semiclassical Einstein equation can settle down to a static hole with a smooth inner horizon only if $\ka_+=\ka_c$ and $K=0$. Theorem~\ref{T5} adds: if $g_0$ is an RNdS hole, $m>0$, and the metric is in the class above also near the inner horizon, then even in this case the state cannot be continued through the inner horizon with a continuous two-point function.
+
+\section{Zero cosmological constant: mode coefficients only}\label{sec:flat}
+For $\La=0$ and $0<|Q|<M$ let $F=(r-r_+)(r-r_-)$. The radiation of the cosmological horizon is replaced by the vacuum at infinity. So $n_l$ is defined by \eqref{n} with $c_c=1$, and for a field of mass $m>0$ and $0<\om<m$ with $\tau=0$ and $|R|=1$, where $p_+^++Rp_+^-$ is the solution that decays at infinity. As $\ka_\pm=(r_+-r_-)/2r_\pm^2$, again $\ka_->\ka_+$. We make no statement on a state.
+
+\begin{theorem}\label{T6}
+Let $\La=0$ and $0<|Q|<M$. \textup{(a)} For $m=0$, all $l\ge0$ and $\om>0$
+\begin{equation}\label{flat}
+n_l=\tau_l\bigl[A_l+B_l-\coth(\pi\om/\ka_-)\bigr],
+\end{equation}
+and $n_l=-\tau_l\,\bigl[\ka_-/\pi\om+O(1)\bigr]<0$ for small $\om$. \textup{(b)} For $m>0$ no $n_l$, $l\ge0$, vanishes identically on $(0,m)$.
+\end{theorem}
+\begin{proof}
+(a) Fix $M,Q,\om,l$ and let $\La\downarrow0$ in \eqref{short}. The radii $r_\pm$ and $\ka_\pm$ converge, $\ka_c\to0$ and $c_c\to1$. The interior coefficients converge, because \eqref{rad} depends analytically on $\La$ near $[r_-,r_+]$. In the exterior
+\[\int_{r_1}^{r_c}|\cV|\,ds=\int_{r_1}^{r_c}\Bigl|\frac{l(l+1)}{r^2}+\frac{2M}{r^3}-\frac{2Q^2}{r^4}-\frac{2\La}3\Bigr|dr\le C\Bigl(\frac1{r_1}+\La^{1/2}\Bigr).\]
+So by the Volterra equation with the kernel $\sin(\om(s-s'))/\om$ both $p_c^+$ and the solution $\sim e^{i\om s}$ for $\La=0$ are, up to constant phases, $e^{i\om s}(1+O(r_1^{-1}+\La^{1/2}))$ at $r_1$, with derivatives $i\om e^{i\om s}(1+\dots)$. Their logarithmic derivatives at $r_1$ determine $R$, and $\tau=1-|R|^2$. Letting $\La\to0$ and then $r_1\to\infty$ one gets \eqref{flat}. For $\om\to0$: $p_+^-$ and $p_-^-$ are analytic in $\om$ near $0$. At $\om=0$ they are the multiples of $r\chi$ that are regular at $r_+$ and at $r_-$. For $\om=0$ \eqref{rad} is Legendre's equation in $(2r-r_+-r_-)/(r_+-r_-)$, and $P_l$ is regular at both ends. So $p_+^-$ and $p_-^-$ are proportional at $\om=0$, and $R_2=[p_-^-,p_+^-]/2i\om$ is analytic there. Hence $A_l+B_l=1+2B_l$ is bounded for $\om\to0$ (from $T_2+R_2=\pm r_-/r_+$ and $A_l-B_l=1$ one gets $B_l(0)=\frac14(r_+/r_--r_-/r_+)^2$), while $\coth(\pi\om/\ka_-)=\ka_-/\pi\om+O(\om)$.
+
+(b) On $(0,m)$
+\begin{equation}\label{gap}
+n_l=(A_l+B_l)c_++\frac2{s_+}\re(RT_2R_2)-c_- .
+\end{equation}
+For $r\to\infty$, uniformly for $\om$ near $m$, $\om^2-\cV=-(m^2-\om^2)+2Mm^2/r+O(r^{-2})$. For $\om=m$ solutions oscillate infinitely often as $r\to\infty$. So the number of zeros of the decaying solution on a half line $(s_1,\infty)$ tends to infinity as $\om\uparrow m$, and with it its Pr\"ufer angle at $s_1$, which is continuous in $\om$. For $|R|=1$ the solution $p=p_+^++Rp_+^-$ is real up to a constant factor, and the map from $R$ to the direction of $(p,p_s)$ at $s_1$ is a homeomorphism of circles that depends continuously on $\om\in(0,m]$. So $R(\om)$ takes every value of the unit circle for frequencies arbitrarily close to $m$. If $n_l=0$ on $(0,m)$, then \eqref{gap} gives at $\om=m$, where $T_2,R_2,c_\pm$ are continuous,
+\[(A_l+B_l)c_++\frac2{s_+}\re(\zeta T_2R_2)=c_-\qquad\text{for all }|\zeta|=1 .\]
+So $T_2R_2=0$. As $|T_2|\ge1$, $R_2=0$, $A_l=1$, $B_l=0$ and $c_+=c_-$, against $\ka_->\ka_+$.
+\end{proof}
+Formula \eqref{flat} was obtained in another way in \cite[Section~2]{KER}. Its content for small $\om$: a regular state would contain many quanta of low frequency at the inner horizon, and infinity does not send them.
+
+\section{Remarks}\label{sec:rem}
+\subsection{Which holes and fields are covered}
+All subextremal RNdS holes with $Q\ne0$, $\La>0$ and all fields with $m^2=\mu^2+4\xi\La>0$. For $m=0$ Theorems~\ref{T3} and \ref{T4} hold, but there is no Unruh state for $l=0$. The proof of Theorem~\ref{T4} uses all four roots of $F$. It does not apply to the BTZ hole, where the result is false: there the radial equation has only three singular points, and the root $r_o$ and the relation \eqref{sum} are missing.
+
+\subsection{Programs}\label{sec:prog}
+The proofs are by hand. Two programs without common code test the formulas; they do not test the estimates. \texttt{check\_series.py} uses power series, with 34 and more digits for the formulas and 25 digits for the mean flux. In 72 cases (four holes, $m^2=0,\frac23\La,0.3$ in units $r_+=1$, $l\le2$, two frequencies) \eqref{long} agrees with \eqref{n} up to a relative error of $4\cdot10^{-13}$, with $\tr N$ computed by continuation along a loop and $\tr M_-M_+$ from \eqref{tr2}. In the 48 cases with $m^2=0,\frac23\La$ the same holds for \eqref{short}. The program also tests \eqref{sum}, Lemma~\ref{Ll} at one hole for $l=8,16$, the sign and the size of $K$ at $\vartheta=1,2$ for $r_c=100$ ($-0.516$ for the bracket in \eqref{dbl} at $\vartheta=2$, limit $-\frac12$), and Remark~\ref{ex}. \texttt{check\_ode.py} solves differential equations in double precision and confirms the same formulas, the value $B_l(0)=\frac14(r_+/r_--r_-/r_+)^2$ for $\La=0$, $m=0$, $l\le2$, and the signs of $K$. Both programs find $K=-2.5121\cdot10^{-6}M^{-4}$ at $|Q|=M$, $\La M^2=0.14$, $m^2=\frac23\La$, the value in \cite[Table~1]{QCH}. Each test has a control, a wrong variant that has to be rejected. The programs are at
+\begin{center}\url{https://github.com/arhancanli/quantavane-inner-horizon-singular-state}\end{center}
+
+\subsection{Search and status}\label{sec:search}
+\textbf{Search for earlier work.} On 30 and 31 December 2026 we looked for the argument announced in \cite[Section~7]{HWZ}: at the titles of the 62 papers of Hollands, Wald and Zahn since 2020 in INSPIRE and at the abstracts that mention a Cauchy horizon; at the 209 papers that cite \cite{HWZ}, by title; at the papers of C.~Klein. We searched the full texts of \cite{HWZ,HKZ,HK,KZ,PRS,HZC,SM} and of arXiv:2509.10360 and arXiv:2608.02259 for it. In Physics Commons we looked at entries on Cauchy horizons up to 30 December 2026 by title, at \cite{Chen} in full, and at the descriptions of the entries \cite{PC}. Of Klein's dissertation \cite{Kle} we read Chapters 3 and 6 and searched the rest; we also read the pages on black holes in Kay's review arXiv:2308.14517. The papers \cite{CPT,Tay,JAL,KRW,CK} were read as abstracts only, and \cite[Conjecture~3]{JA} in quotations and in the summary in \cite{JA2}. On GitHub we looked at the titles of repositories on Cauchy horizons. Zenodo, HAL and MathOverflow were not searched. A proof may exist that we did not find. We make no claim of priority.
+
+\smallskip\noindent\textbf{Status.} This is a preprint. It has not been peer reviewed. It relies on \cite{QCH} and, for Theorem~\ref{T5} and one estimate in Lemma~\ref{Elim}, on \cite{BR}; these are preprints as well. AI tools were used for assistance in all parts of this work. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{KER} A.~Canli, The quantum energy flux at the inner horizon of Kerr black holes on the rotation axis: a short form of the mode sum, both ends of the spin range, and finitely many zeros, preprint, version 1.0 (2026), \url{https://github.com/arhancanli/quantavane-kerr-inner-horizon}.
+\bibitem{QCH} A.~Canli, The quantum energy flux at the Cauchy horizon of a Reissner--Nordstr\"om--de Sitter black hole: sign near extremality and non-vanishing for almost all parameters, preprint, version 1.1 (2026), \url{https://github.com/arhancanli/quantavane-quantum-cauchy-horizon}.
+\bibitem{BR} A.~Canli, The quantum energy flux at the inner horizon of a charged black hole that settles down, and its back-reaction, preprint, version 1.0 (2026), \url{https://github.com/arhancanli/quantavane-inner-horizon-back-reaction}.
+\bibitem{CPT} M.~Casals, L.~Pisani, P.~Taylor, Massive quantum divergence on the Cauchy horizon of a black hole, arXiv:2609.10755.
+\bibitem{PC} B.~Chen, entry 2491 of 17 December 2026, and X.~Zhang, Z.~Cui, entry 3397 of 19 December 2026, on problem PC-5841 in Physics Commons, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2491} and \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/3397} (self-published).
+\bibitem{HZC} H.~Z.~Chen, Disentanglement as a strong cosmic censor, Int.\ J.\ Mod.\ Phys.\ D 33 (2024) 2441019, arXiv:2404.10810.
+\bibitem{Chen} T.~Chen (The University of Texas at Austin), entry of 29 December 2026 on problem PC-5842 in Physics Commons, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/12948} (self-published).
+\bibitem{CK} C.~R.~Cramer, B.~S.~Kay, The thermal and two-particle stress-energy must be ill-defined on the 2-d Misner space chronology horizon, Phys.\ Rev.\ D 57 (1998) 1052--1056, arXiv:gr-qc/9708028.
+\bibitem{HK} P.~Hintz, C.~K.~M.~Klein, Universality of the quantum energy flux at the inner horizon of asymptotically de Sitter black holes, Class.\ Quantum Grav.\ 41 (2024) 075006, arXiv:2310.19655.
+\bibitem{HV} P.~Hintz, A.~Vasy, Analysis of linear waves near the Cauchy horizon of cosmological black holes, J.\ Math.\ Phys.\ 58 (2017) 081509, arXiv:1512.08004.
+\bibitem{HKZ} S.~Hollands, C.~Klein, J.~Zahn, Quantum stress tensor at the Cauchy horizon of the Reissner--Nordstr\"om--de Sitter spacetime, Phys.\ Rev.\ D 102 (2020) 085004, arXiv:2006.10991.
+\bibitem{HWZ} S.~Hollands, R.~M.~Wald, J.~Zahn, Quantum instability of the Cauchy horizon in Reissner--Nordstr\"om--deSitter spacetime, Class.\ Quantum Grav.\ 37 (2020) 115009, arXiv:1912.06047.
+\bibitem{JA} B.~A.~Ju\'arez-Aubry, Quantum strong cosmic censorship and black hole evaporation, Class.\ Quantum Grav.\ 41 (2024) 195027, arXiv:2305.01617.
+\bibitem{JA2} B.~A.~Ju\'arez-Aubry, Recent developments in semiclassical gravity, J.\ Phys.\ Conf.\ Ser.\ 3177 (2026) 012141, arXiv:2509.02051.
+\bibitem{JAL} B.~A.~Ju\'arez-Aubry, J.~Louko, Quantum kicks near a Cauchy horizon, AVS Quantum Sci.\ 4 (2022) 013201, arXiv:2109.14601.
+\bibitem{KRW} B.~S.~Kay, M.~J.~Radzikowski, R.~M.~Wald, Quantum field theory on spacetimes with a compactly generated Cauchy horizon, Commun.\ Math.\ Phys.\ 183 (1997) 533--556, arXiv:gr-qc/9603012.
+\bibitem{Kle} C.~K.~M.~Klein, The effect of quantum fields on black-hole interiors, dissertation, Universit\"at Leipzig (2023), \url{https://nbn-resolving.org/urn:nbn:de:bsz:15-qucosa2-873950}.
+\bibitem{KZ} C.~Klein, J.~Zahn, Long-range correlations of the stress tensor near the Cauchy horizon, Phys.\ Rev.\ D 109 (2024) L061702, arXiv:2311.06068.
+\bibitem{PRS} K.~Papadodimas, S.~Raju, P.~Shrivastava, A simple quantum test for smooth horizons, JHEP 12 (2020) 003, arXiv:1910.02992.
+\bibitem{SM} A.~Shahbazi-Moghaddam, The structure of quantum singularities on a Cauchy horizon, JHEP 07 (2025) 218, arXiv:2411.11948.
+\bibitem{Tay} P.~Taylor, Regular quantum states on the Cauchy horizon of a charged black hole, Class.\ Quantum Grav.\ 37 (2020) 045004, arXiv:1904.05941.
+\bibitem{ZLO} N.~Zilberman, A.~Levi, A.~Ori, Quantum fluxes at the inner horizon of a spherical charged black hole, Phys.\ Rev.\ Lett.\ 124 (2020) 171302, arXiv:1906.11303.
+\bibitem{ZO} N.~Zilberman, A.~Ori, Quantum fluxes at the inner horizon of a near-extremal spherical charged black hole, Phys.\ Rev.\ D 104 (2021) 024066, arXiv:2105.06521.
+\end{thebibliography}
+\end{document}
